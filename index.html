@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Krishna Chapagain | Telemedicine & Ayurveda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDK - Compatibility Version -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .glass-morphism { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .gradient-text { background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .pay-btn { position: relative; overflow: hidden; transition: all 0.2s ease; border: 2px solid transparent; background: #f8fafc; cursor: pointer; }
+        .pay-btn:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
+        .payment-selected { border-color: #0d9488 !important; background-color: #f0fdfa !important; transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.1); }
+        
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #e2e8f0; transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        input:checked + .slider { background-color: #0d9488; }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .blog-card:hover .blog-image { transform: scale(1.05); transition: 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-morphism shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex flex-col">
+                    <div class="flex-shrink-0 font-bold text-2xl gradient-text cursor-pointer" onclick="window.scrollTo(0,0)">Dr. Krishna</div>
+                    <div class="flex space-x-4 text-[11px] text-slate-500 font-semibold mt-1">
+                        <span class="flex items-center"><i class="fas fa-envelope text-teal-600 mr-1.5"></i> dr.chapagaink@gmail.com</span>
+                        <span class="flex items-center"><i class="fas fa-phone text-teal-600 mr-1.5"></i> +977 9847546258</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium items-center">
+                    <a href="#about" class="hover:text-teal-600 transition">About</a>
+                    <!-- Updated Blog Link to /wp/blog -->
+                    <a href="https://krishnaprd.com.np/wp/blog" target="_blank" class="hover:text-teal-600 transition flex items-center">
+                        Blog <i class="fas fa-external-link-alt text-[10px] ml-1.5 opacity-60"></i>
+                    </a>
+                    <a href="#telemedicine" class="hover:text-teal-600 transition">Booking</a>
+                    <a href="#contact" class="hover:text-teal-600 transition">Contact</a>
+                    <a href="#telemedicine" class="bg-teal-600 text-white px-5 py-2 rounded-full hover:bg-teal-700 transition shadow-md">Consult Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-40 pb-16 px-4 text-center max-w-4xl mx-auto">
+        <div class="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-teal-700 uppercase bg-teal-50 rounded-full border border-teal-100">
+            BAMS Physician & Full-Stack Developer
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">Bridging <span class="gradient-text">Ayurvedic Wisdom</span> with Modern Health-Tech</h1>
+        <p class="text-slate-600 text-lg mb-10">Holistic clinical consultations powered by personalized medical software.</p>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/3">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-teal-600 to-emerald-600 rounded-3xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                        <div class="relative bg-white rounded-3xl overflow-hidden aspect-[4/5] shadow-2xl border border-slate-100">
+                            <img src="profile.jpeg" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80'"
+                                 alt="Dr. Krishna Chapagain" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3 space-y-6">
+                    <h2 class="text-3xl font-extrabold text-slate-900">Namaste, I am <span class="text-teal-600">Dr. Krishna Chapagain</span></h2>
+                    <p class="text-slate-600 leading-relaxed text-lg">
+                        Dedicated BAMS physician bridging ancient Ayurveda with modern health-tech solutions. I specialize in chronic disease management and developing digital tools for personalized healthcare.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-center space-x-3 text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center text-teal-700"><i class="fas fa-certificate"></i></div>
+                            <span class="text-sm font-bold uppercase tracking-tight">Certified BAMS Physician</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-slate-700 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center text-teal-700"><i class="fas fa-code"></i></div>
+                            <span class="text-sm font-bold uppercase tracking-tight">Full-Stack Developer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section (WordPress Linkages) -->
+    <section id="blog" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-extrabold">Health Insights</h2>
+                    <p class="text-slate-500 mt-2">Latest from my WordPress blog</p>
+                </div>
+                <a href="https://krishnaprd.com.np/wp/blog" target="_blank" class="text-teal-600 font-bold text-sm hover:underline">
+                    View All Posts <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                </a>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="blog-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 group">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80" class="blog-image w-full h-full object-cover"></div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-3">Ritucharya in Modern Lifestyle</h3>
+                        <p class="text-slate-500 text-sm mb-4">Adapting ancient seasonal regimens for contemporary health.</p>
+                        <a href="https://krishnaprd.com.np/wp/blog" target="_blank" class="text-xs font-bold text-teal-600 uppercase tracking-wider hover:text-teal-700">Read on WordPress</a>
+                    </div>
+                </div>
+                <div class="blog-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 group">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" class="blog-image w-full h-full object-cover"></div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-3">AI-Driven Prakriti Analysis</h3>
+                        <p class="text-slate-500 text-sm mb-4">Digitizing Ayurvedic diagnostics via software algorithms.</p>
+                        <a href="https://krishnaprd.com.np/wp/blog" target="_blank" class="text-xs font-bold text-teal-600 uppercase tracking-wider hover:text-teal-700">Read on WordPress</a>
+                    </div>
+                </div>
+                <div class="blog-card bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 group">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80" class="blog-image w-full h-full object-cover"></div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold mb-3">Holistic Mental Health</h3>
+                        <p class="text-slate-500 text-sm mb-4">Understanding Satva and Rajas for mental wellness.</p>
+                        <a href="https://krishnaprd.com.np/wp/blog" target="_blank" class="text-xs font-bold text-teal-600 uppercase tracking-wider hover:text-teal-700">Read on WordPress</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Telemedicine Section -->
+    <section id="telemedicine" class="py-20 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-2xl">
+                <div class="flex justify-between items-center mb-8 pb-4 border-b">
+                    <h3 class="text-2xl font-extrabold text-slate-800">Secure Consultation Booking</h3>
+                </div>
+                
+                <form id="appointmentForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Location Tier</label>
+                            <select id="clientTier" onchange="updateRates()" class="w-full bg-slate-50 border-b-2 border-slate-200 py-3 outline-none focus:border-teal-600 text-sm font-medium">
+                                <option value="nepali">Nepal / India</option>
+                                <option value="international">International</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Service</label>
+                            <select id="serviceSelect" onchange="updateRates()" class="w-full bg-slate-50 border-b-2 border-slate-200 py-3 outline-none focus:border-teal-600 text-sm font-medium">
+                                <option value="general">General Consultation</option>
+                                <option value="yoga">Yoga Therapy</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <input type="text" id="pName" placeholder="Full Name" required class="border-b-2 py-2 outline-none focus:border-teal-600 text-sm">
+                        <input type="email" id="pEmail" placeholder="Email Address" required class="border-b-2 py-2 outline-none focus:border-teal-600 text-sm">
+                        <input type="tel" id="pPhone" placeholder="Phone Number" required class="border-b-2 py-2 outline-none focus:border-teal-600 text-sm">
+                    </div>
+
+                    <div class="p-6 bg-teal-50 rounded-2xl border border-teal-100 flex justify-between items-center">
+                        <div>
+                            <p class="text-[10px] font-bold text-teal-700 uppercase mb-1">Consultation Fee</p>
+                            <span id="priceDisplay" class="text-3xl font-extrabold text-teal-600">NRS 500</span>
+                        </div>
+                        <div class="text-right text-slate-400"><i class="fas fa-lock text-2xl"></i></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-xs font-bold uppercase text-slate-500">Select Payment Method</label>
+                            <div id="unlistedArea" class="hidden flex items-center gap-2 px-3 py-1 bg-teal-50 rounded-full border border-teal-100 transition-all">
+                                <span class="text-[10px] font-bold text-teal-700 uppercase">Unlisted?</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="unlistedCheck" onchange="toggleUnlisted()">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="paymentGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <button type="button" onclick="setPay('esewa')" id="pay-esewa" class="pay-btn rounded-xl p-4 flex flex-col items-center gap-1">
+                                <i class="fas fa-leaf text-green-600 text-xl"></i>
+                                <span class="text-[10px] font-bold uppercase">eSewa</span>
+                            </button>
+                            <button type="button" onclick="setPay('khalti')" id="pay-khalti" class="pay-btn rounded-xl p-4 flex flex-col items-center gap-1">
+                                <i class="fas fa-wallet text-purple-700 text-xl"></i>
+                                <span class="text-[10px] font-bold uppercase">Khalti</span>
+                            </button>
+                            <button type="button" onclick="setPay('connectips')" id="pay-connectips" class="pay-btn rounded-xl p-4 flex flex-col items-center gap-1">
+                                <i class="fas fa-university text-blue-600 text-xl"></i>
+                                <span class="text-[10px] font-bold uppercase">C-IPS</span>
+                            </button>
+                            <button type="button" onclick="setPay('skrill')" id="pay-skrill" class="pay-btn rounded-xl p-4 flex flex-col items-center gap-1">
+                                <i class="fas fa-globe text-purple-900 text-xl"></i>
+                                <span class="text-[10px] font-bold uppercase">Skrill</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold hover:bg-black transition shadow-lg">
+                        Confirm & Pay Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-white rounded-3xl p-10 border border-slate-200 shadow-xl flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-extrabold mb-6">Get in Touch</h2>
+                    <p class="text-slate-600 mb-8">Feel free to reach out for consultations or collaborative health-tech projects.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                            <i class="fas fa-envelope text-teal-600"></i>
+                            <span class="text-sm">dr.chapagaink@gmail.com</span>
+                        </div>
+                        <div class="flex items-center space-x-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                            <i class="fas fa-phone text-teal-600"></i>
+                            <span class="text-sm">+977 9847546258</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <form id="contactForm" class="space-y-4">
+                        <input type="text" placeholder="Your Name" required class="w-full bg-slate-50 border p-4 rounded-xl outline-none text-sm focus:border-teal-600">
+                        <textarea placeholder="How can I help you?" rows="4" required class="w-full bg-slate-50 border p-4 rounded-xl outline-none text-sm focus:border-teal-600"></textarea>
+                        <button type="submit" class="w-full bg-teal-600 text-white font-bold py-4 rounded-xl hover:bg-teal-700 transition">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hidden eSewa Payment Form (Standard v2 Integration) -->
+    <form action="https://rc-epay.esewa.com.np/api/epay/main/v2/form" method="POST" id="esewaForm" class="hidden">
+        <input type="text" id="es_amount" name="amount" value="0" required>
+        <input type="text" id="es_tax" name="tax_amount" value="0" required>
+        <input type="text" id="es_total" name="total_amount" value="0" required>
+        <input type="text" id="es_id" name="transaction_uuid" value="" required>
+        <input type="text" id="es_code" name="product_code" value="EPAYTEST" required>
+        <input type="text" id="es_service" name="product_service_charge" value="0" required>
+        <input type="text" id="es_delivery" name="product_delivery_charge" value="0" required>
+        <input type="text" id="es_success" name="success_url" value="https://google.com" required>
+        <input type="text" id="es_failure" name="failure_url" value="https://facebook.com" required>
+        <input type="text" id="es_signature" name="signature" value="" required>
+    </form>
+
+    <!-- Notification Modal -->
+    <div id="modal" class="fixed inset-0 z-[100] hidden bg-black/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div id="modalIcon" class="mb-4 text-4xl text-teal-600"></div>
+            <h3 id="modalTitle" class="text-lg font-bold mb-2">Notification</h3>
+            <p id="modalContent" class="text-sm text-slate-500 mb-6"></p>
+            <button onclick="closeModal()" class="w-full bg-slate-900 text-white py-3 rounded-lg font-bold">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "",
+            authDomain: "dr-krishna-portal.firebaseapp.com",
+            projectId: "dr-krishna-portal",
+            storageBucket: "dr-krishna-portal.firebasestorage.app",
+            messagingSenderId: "",
+            appId: "1:198762515184:web:7f2b36f71b88b15b56d035"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        const rates = { nepali: { general: 500, yoga: 500 }, international: { general: 3500, yoga: 4000 } };
+        let selectedGateway = '';
+        let currentPrice = 500;
+
+        function setPay(id) {
+            if(document.getElementById('unlistedCheck').checked) return;
+            selectedGateway = id;
+            document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('payment-selected'));
+            document.getElementById(`pay-${id}`).classList.add('payment-selected');
+        }
+
+        function toggleUnlisted() {
+            const isUn = document.getElementById('unlistedCheck').checked;
+            selectedGateway = isUn ? 'manual' : '';
+            const grid = document.getElementById('paymentGrid');
+            grid.style.opacity = isUn ? '0.3' : '1';
+            grid.style.pointerEvents = isUn ? 'none' : 'auto';
+            document.getElementById('submitBtn').innerText = isUn ? 'Submit Manual Request' : 'Confirm & Pay Now';
+        }
+
+        function updateRates() {
+            const tier = document.getElementById('clientTier').value;
+            const service = document.getElementById('serviceSelect').value;
+            currentPrice = rates[tier][service];
+            document.getElementById('priceDisplay').innerText = `NRS ${currentPrice.toLocaleString()}`;
+            document.getElementById('unlistedArea').classList.toggle('hidden', tier !== 'international');
+        }
+
+        function generateEsewaSignature(amount, transId) {
+            const secret = "8g8M89Pgg87al9OD"; 
+            const message = `total_amount=${amount},transaction_uuid=${transId},product_code=EPAYTEST`;
+            const hash = CryptoJS.HmacSHA256(message, secret);
+            return CryptoJS.enc.Base64.stringify(hash);
+        }
+
+        document.getElementById('appointmentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if(!selectedGateway) return showModal("Selection Required", "Please select a payment method.", "fas fa-hand-pointer");
+
+            const transId = Date.now().toString();
+            const data = {
+                name: document.getElementById('pName').value,
+                email: document.getElementById('pEmail').value,
+                phone: document.getElementById('pPhone').value,
+                gateway: selectedGateway,
+                amount: currentPrice,
+                transId: transId,
+                status: 'pending',
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            try {
+                await db.collection('appointments').add(data);
+                
+                if (selectedGateway === 'esewa') {
+                    document.getElementById('es_amount').value = currentPrice;
+                    document.getElementById('es_total').value = currentPrice;
+                    document.getElementById('es_id').value = transId;
+                    document.getElementById('es_signature').value = generateEsewaSignature(currentPrice, transId);
+                    
+                    showModal("Redirecting", "Connecting to eSewa Portal...", "fas fa-exchange-alt");
+                    setTimeout(() => document.getElementById('esewaForm').submit(), 1500);
+                } 
+                else if (selectedGateway === 'khalti') {
+                    const khaltiUrl = `https://khalti.com/payment/checkout/?amount=${currentPrice * 100}&product_identity=${transId}&product_name=Consultation&return_url=${encodeURIComponent(window.location.href)}`;
+                    showModal("Redirecting", "Opening Khalti Checkout...", "fas fa-wallet");
+                    setTimeout(() => window.location.href = khaltiUrl, 1500);
+                }
+                else {
+                    showModal("Booking Submitted", "Your appointment has been logged. Our team will contact you for manual payment.", "fas fa-check-circle");
+                }
+            } catch (err) { 
+                showModal("Error", "Could not reach server. Please check your connection.", "fas fa-exclamation-triangle"); 
+            }
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showModal("Message Sent", "Thank you! Dr. Krishna will get back to you soon.", "fas fa-paper-plane");
+            e.target.reset();
+        });
+
+        function showModal(title, content, iconClass) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalContent').innerText = content;
+            document.getElementById('modalIcon').innerHTML = `<i class="${iconClass}"></i>`;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+        function closeModal() { document.getElementById('modal').classList.add('hidden'); }
+        window.onload = updateRates;
+    </script>
+<p>My admob app-ads.txt file</p>
+<p><a href="app-ads.txt">View app-ads.txt</a></p>
+</body>
+</html>
